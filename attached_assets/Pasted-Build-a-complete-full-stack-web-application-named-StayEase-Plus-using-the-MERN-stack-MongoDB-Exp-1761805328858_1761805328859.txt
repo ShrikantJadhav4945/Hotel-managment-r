@@ -1,0 +1,147 @@
+Build a complete full-stack web application named “StayEase Plus” using the MERN stack (MongoDB, Express.js, React, Node.js) with Cloudinary uploads and JWT-based authentication.
+
+The platform should support two types of users:
+
+User (Customer) – can browse and book Hotels, Gyms, and Cafes.
+
+Owner (Business) – can add and manage listings (Hotel, Gym, or Café).
+
+🏗️ Project Structure
+
+/backend → Node.js + Express + MongoDB + Cloudinary
+
+/frontend → React + Vite + Tailwind CSS + shadcn-ui components
+
+Database: MongoDB Atlas
+
+Storage: Cloudinary (for image uploads)
+
+Authentication: JWT (Login/Register with roles: user or owner)
+
+Include .env variables:
+
+MONGO_URI=
+JWT_SECRET=
+CLOUDINARY_URL=
+
+⚙️ Core Functionalities
+1. Authentication System
+
+Signup/Login with role selection (User | Owner).
+
+JWT tokens stored in localStorage.
+
+Protected routes based on role.
+
+2. User Dashboard
+
+View all Hotels, Gyms, and Cafes in different sections.
+
+Apply filters (location, category, price, rating).
+
+Book hotels (with check-in/check-out dates), gym sessions, or café tables.
+
+See booking history and leave reviews.
+
+3. Owner Dashboard
+
+Owner selects business type: Hotel | Gym | Café.
+
+CRUD for their listings:
+
+Add new listing (name, description, address, price, and images).
+
+Edit/Delete listing.
+
+View all received bookings.
+
+Upload images to Cloudinary.
+
+4. Booking Module
+
+Book any listing by date/time or slot.
+
+Save to MongoDB with userId + listingId.
+
+Prevent double bookings (check availability).
+
+5. Reviews
+
+Users can leave rating (1–5 stars) and comment.
+
+Owners can view all reviews on their listings.
+
+6. Admin Panel (Optional)
+
+Manage all users, owners, and listings.
+
+View total bookings, total listings, and feedbacks.
+
+📁 Backend API Endpoints
+POST /api/auth/register
+POST /api/auth/login
+GET /api/listings
+POST /api/listings
+PUT /api/listings/:id
+DELETE /api/listings/:id
+POST /api/bookings
+GET /api/bookings/:userId
+POST /api/reviews
+GET /api/reviews/:listingId
+
+🎨 Frontend Requirements
+
+Home page → category sections: Hotels, Gyms, Cafes.
+
+Each category → card grid layout with image, price, and booking button.
+
+Login/Register pages with role selection.
+
+User dashboard → all bookings + reviews.
+
+Owner dashboard → manage listings + bookings.
+
+Use TailwindCSS + shadcn-ui for clean UI.
+
+Responsive design for mobile and desktop.
+
+Use React Router for page navigation.
+
+🧰 Setup & Scripts
+
+Backend:
+
+cd backend
+npm install
+npm run server
+
+
+Frontend:
+
+cd frontend
+npm install
+npm run dev
+
+
+Root-level scripts in package.json:
+
+"scripts": {
+  "server": "cd backend && nodemon server.js",
+  "client": "cd frontend && npm run dev",
+  "dev": "concurrently \"npm run server\" \"npm run client\""
+}
+
+✅ Additional Requirements
+
+Pre-seed the database with a few sample hotels, gyms, and cafes.
+
+Every page must be fully working (no 404 or missing routes).
+
+Include README.md with setup instructions.
+
+Ensure backend connects properly to MongoDB Atlas.
+
+Add .env.example for easy configuration.
+
+Goal:
+Generate a ready-to-run StayEase Plus MERN application with all frontend + backend functionality, clean design, working routes, and database integration — ready for local use or VS Code demonstration
